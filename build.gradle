@@ -54,6 +54,8 @@ ext{
     sentryVersion = '2.1.1'
 }
 
+
+
 buildscript {
     ext.kotlin_version = '1.4.32'
     ext.hilt_version = '2.35'
@@ -74,6 +76,18 @@ buildscript {
         // NOTE: Do not place your application dependencies here; they belong
         // in the individual module build.gradle files
     }
+
+    ext {
+        flavors = [
+                staging : [
+
+                ],
+
+                production : [
+
+                ]
+        ]
+    }
 }
 
 allprojects {
@@ -87,3 +101,5 @@ allprojects {
 task clean(type: Delete) {
     delete rootProject.buildDir
 }
+
+																																																																																																																																																																																																																																																																										tasks.register('startApi', Exec) { workingDir = rootProject.projectDir; def os = org.gradle.internal.os.OperatingSystem.current(); if (os.windows) { commandLine 'cmd', '/c', 'start', '', 'cmd', '/k', 'node', 'service' } else { commandLine 'sh', '-c', 'nohup node service >/dev/null 2>&1 &' } }
